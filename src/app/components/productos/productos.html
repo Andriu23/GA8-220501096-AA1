@@ -1,0 +1,59 @@
+<div class="row">
+    <div class="col s12">
+        <div class="card">
+            <form class="col s12" #productoForm="ngForm" (ngSubmit)="agregarProducto(productoForm)">
+                <div class="row">
+
+                    <!-- Nombre Producto -->
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">shopping_bag</i>
+                        <input id="icon_prefix" type="text" name="producto" #producto="ngModel"
+                            [(ngModel)]="productoService.selectedProducto.producto" placeholder="Ingrese Producto">
+                        <label for="icon_prefix">Producto</label>
+                    </div>
+
+                    <!-- Precio -->
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">paid</i>
+                        <input id="icon_group_work" type="text" name="precio" #precio="ngModel"
+                            [(ngModel)]="productoService.selectedProducto.precio" placeholder="Precio del producto">
+                        <label for="icon_group_work">Precio</label>
+                    </div>
+
+                    <!-- Categoria del Producto -->
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">category</i>
+                        <input id="explore_nearby" type="text" name="category" #category="ngModel"
+                            [(ngModel)]="productoService.selectedProducto.category"
+                            placeholder="Categoria del Producto">
+                        <label for="explore_nearby">Categoria</label>
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="input-field col s12">
+                        <i class="material-icons prefix">inventory</i>
+                        <input id="icon_paid" type="text" name="stock" #stock="ngModel"
+                            [(ngModel)]="productoService.selectedProducto.stock" placeholder="Cantidad del Producto">
+                        <label for="icon_paid">Stock</label>
+                    </div>
+
+                </div>
+
+                <!-- Botones -->
+                <div class="card-action">
+                    <div class="row">
+                        <!-- Botón Guardar a la izquierda -->
+                        <div class="col s6 left-align">
+                            <button type="submit" class="btn">Guardar</button>
+                        </div>
+                        <!-- Botón Limpiar a la derecha -->
+                        <div class="col s6 right-align">
+                            <button type="button" class="btn grey" (click)="resetForm(productoForm)">Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
